@@ -1,0 +1,12 @@
+[target."thumbv8m.main-none-eabihf"]
+# Used by `cargo pico-run` when a debug probe is attached.
+runner = "probe-rs run --chip RP235x"
+
+[alias]
+# Build the Pico 2 W firmware ELF.
+pico = "build --release --target thumbv8m.main-none-eabihf --features firmware"
+# Same build, then flash through a debug probe with probe-rs.
+pico-run = "run --release --target thumbv8m.main-none-eabihf --features firmware"
+# Host-side tests and UI preview do not need the firmware feature.
+test-host = "test --lib --target x86_64-unknown-linux-gnu"
+preview = "run --target x86_64-unknown-linux-gnu --example preview"
